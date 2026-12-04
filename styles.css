@@ -928,6 +928,117 @@ img{display:block;max-width:100%}
 @media (max-width:1100px){.services--4{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.services--4{grid-template-columns:1fr}}
 
+/* Método Abdi: cada fase trae descripción y entregables, así que dos columnas
+   leen mejor que cuatro. En angosto, una. La regla general de .service que
+   estira la tercera tarjeta no aplica: aquí son cuatro fases parejas. */
+.services--fases{grid-template-columns:repeat(2,1fr)}
+.services--fases .service{min-height:0}
+.services--fases .service:nth-child(3){grid-column:auto}
+@media (max-width:900px){.services--fases{grid-template-columns:1fr}}
+
+.services--fases h3{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 10px;
+}
+.draft-mark{
+  flex:none;
+  font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--dim-label);
+  border:1px solid var(--line);border-radius:99px;padding:3px 8px;
+}
+.fase-entregables-title{
+  margin:4px 0 0;
+  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--dim-label);
+}
+.fase-entregables,.filtro-list{margin:0;padding:0;list-style:none}
+.fase-entregables li,.filtro-list li{
+  position:relative;padding-left:16px;
+  font-size:14.5px;line-height:1.55;color:var(--dim-soft);
+}
+.fase-entregables li+li,.filtro-list li+li{margin-top:8px}
+.fase-entregables li::before,.filtro-list li::before{
+  content:"";position:absolute;left:0;top:.72em;
+  width:8px;height:1px;background:var(--accent-edge);
+}
+.fase-entregables li.copy-ron,
+.filtro-list li.copy-ron,
+.quip.copy-ron{
+  font-family:var(--mono);letter-spacing:.01em;color:var(--dim-label);
+}
+.quip-bridge{
+  margin:-18px 0 clamp(20px,3vw,28px);
+  max-width:62ch;
+  font-size:clamp(14px,1.3vw,15.5px);
+  line-height:1.6;
+  color:var(--dim);
+}
+.fuente{
+  margin:-8px 0 clamp(20px,3vw,32px);
+  max-width:72ch;
+  font-size:12.5px;
+  line-height:1.55;
+  color:var(--dim);
+}
+.fuente a{color:var(--text);overflow-wrap:anywhere}
+
+.services--fases .fase-promesa{margin:0;font-weight:500;color:var(--text)}
+.services--fases .service-meta{margin-top:0}
+.fase-line{margin:0;font-size:14.5px;line-height:1.55;color:var(--dim-soft)}
+.fase-label{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;
+  color:var(--accent-text);
+}
+.fase-nota{
+  margin-top:4px;padding-top:12px;border-top:1px solid var(--line);
+}
+.fase-nota p{margin:0;font-size:13px;line-height:1.55;color:var(--dim)}
+
+.filtro-col h3{
+  margin:0 0 16px;
+  font-size:clamp(22px,2.6vw,30px);
+  letter-spacing:-.02em;font-weight:500;line-height:1.15;
+}
+.filtro-cta{margin-top:22px}
+
+.faq-list{
+  display:grid;gap:1px;background:var(--line);border:1px solid var(--line);
+}
+.faq-item{background:var(--bg);padding:clamp(20px,2.6vw,28px) clamp(18px,2.4vw,28px)}
+.faq-item h3{margin:0 0 8px;font-size:clamp(18px,2vw,22px);font-weight:500;letter-spacing:-.01em;line-height:1.25}
+.faq-item p{margin:0;font-size:15px;line-height:1.6;color:var(--dim-soft)}
+
+.nota-costo{
+  margin:22px 0 0;max-width:68ch;
+  font-size:13px;line-height:1.55;color:var(--dim);
+}
+.contact-cta{display:inline-block;margin-top:22px}
+
+/* Filtro: las dos listas van lado a lado y se apilan en angosto.
+   El h3 de la columna negativa se lee al mismo tamaño que el h2 para que
+   el par se vea pareja; el nivel del encabezado sigue siendo h2 / h3. */
+.filtro{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--line);border:1px solid var(--line);
+}
+@media (max-width:760px){.filtro{grid-template-columns:1fr}}
+.filtro-col{background:var(--bg);padding:clamp(24px,3vw,36px) clamp(20px,2.4vw,30px)}
+.filtro-col .sec-head{margin-bottom:18px}
+.filtro-col .sec-head h2,.filtro-col .sec-head h3{
+  margin:0;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em;font-weight:500;line-height:1.15;
+}
+.filtro-num-spacer{visibility:hidden}
+
+/* Con Método Abdi y Para usted, la barra de escritorio ya no cabe en una
+   sola línea en portátiles angostos: las secciones pasan a la siguiente
+   fila en vez de salirse de la pantalla. Agendar sigue en el botón. */
+@media (min-width:1024px) and (pointer:fine){
+  .header-inner{flex-wrap:wrap;row-gap:8px}
+  .nav-inline{
+    flex:1 1 240px;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:6px;
+    gap:clamp(10px,1.2vw,18px);
+  }
+}
+
 /* La oferta: el precio ocupa su propia celda para que sea lo primero que se
    lee, y el cómo funciona va al lado. Las hairlines son el fondo del
    contenedor asomando por un hueco de 1px, igual que en .services. */
@@ -971,6 +1082,7 @@ img{display:block;max-width:100%}
   display:grid;grid-template-columns:minmax(210px,.75fr) 2fr;
   gap:1px;background:var(--line);border:1px solid var(--line);
 }
+.caso--relato{grid-template-columns:1fr}
 .caso+.caso{margin-top:clamp(18px,2.5vw,26px)}
 @media (max-width:760px){.caso{grid-template-columns:1fr}}
 .caso-head,.caso-body{background:var(--bg);padding:clamp(24px,3vw,36px) clamp(20px,2.4vw,30px)}
