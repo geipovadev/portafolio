@@ -965,7 +965,53 @@ img{display:block;max-width:100%}
 .quip.copy-ron{
   font-family:var(--mono);letter-spacing:.01em;color:var(--dim-label);
 }
-.quip.copy-ron{font-size:clamp(14px,1.3vw,15.5px)}
+.quip-bridge{
+  margin:-18px 0 clamp(20px,3vw,28px);
+  max-width:62ch;
+  font-size:clamp(14px,1.3vw,15.5px);
+  line-height:1.6;
+  color:var(--dim);
+}
+.fuente{
+  margin:-8px 0 clamp(20px,3vw,32px);
+  max-width:72ch;
+  font-size:12.5px;
+  line-height:1.55;
+  color:var(--dim);
+}
+.fuente a{color:var(--text);overflow-wrap:anywhere}
+
+.services--fases .fase-promesa{margin:0;font-weight:500;color:var(--text)}
+.services--fases .service-meta{margin-top:0}
+.fase-line{margin:0;font-size:14.5px;line-height:1.55;color:var(--dim-soft)}
+.fase-label{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;
+  color:var(--accent-text);
+}
+.fase-nota{
+  margin-top:4px;padding-top:12px;border-top:1px solid var(--line);
+}
+.fase-nota p{margin:0;font-size:13px;line-height:1.55;color:var(--dim)}
+
+.filtro-col h3{
+  margin:0 0 16px;
+  font-size:clamp(22px,2.6vw,30px);
+  letter-spacing:-.02em;font-weight:500;line-height:1.15;
+}
+.filtro-cta{margin-top:22px}
+
+.faq-list{
+  display:grid;gap:1px;background:var(--line);border:1px solid var(--line);
+}
+.faq-item{background:var(--bg);padding:clamp(20px,2.6vw,28px) clamp(18px,2.4vw,28px)}
+.faq-item h3{margin:0 0 8px;font-size:clamp(18px,2vw,22px);font-weight:500;letter-spacing:-.01em;line-height:1.25}
+.faq-item p{margin:0;font-size:15px;line-height:1.6;color:var(--dim-soft)}
+
+.nota-costo{
+  margin:22px 0 0;max-width:68ch;
+  font-size:13px;line-height:1.55;color:var(--dim);
+}
+.contact-cta{display:inline-block;margin-top:22px}
 
 /* Filtro: las dos listas van lado a lado y se apilan en angosto.
    El h3 de la columna negativa se lee al mismo tamaño que el h2 para que
