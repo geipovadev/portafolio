@@ -36,8 +36,12 @@ assets/         Imágenes .webp que sí se publican
   _originales/    PNG sin comprimir. Ignorados por git y por el build.
 ```
 
-Consultoría: hero, 01 Señales, 02 Cómo trabajo, 03 Por dónde se empieza,
-04 Después del diagnóstico, 05 Quién le va a atender, 06 Contacto.
+Consultoría: hero, 01 Señales, 02 Cómo trabajo, 03 Método Abdi,
+04 Es para usted si…, 05 Agende el diagnóstico, 06 Por dónde se empieza,
+07 Después del diagnóstico, 08 Quién le va a atender, 09 Contacto.
+El copy nuevo (03 a 05) vive en un solo bloque comentado de `index.html`
+(`BEGIN COPY metodo-abdi` … `END COPY metodo-abdi`), con placeholders
+`[COPY RON]`. Ese bloque no lleva precio.
 
 Diagnóstico: hero, 01 Qué incluye, 02 El método paso a paso, 03 Dónde ya se
 aplicó, 04 Contacto. **El precio vive solo acá**, no en la home.

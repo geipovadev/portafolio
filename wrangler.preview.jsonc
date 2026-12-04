@@ -1,0 +1,24 @@
+{
+  // Vista previa del sitio actual (consultoría en el apex). Mismo Worker que
+  // wrangler.jsonc, con otro nombre y sin hostname propio.
+  //
+  //   ./build.sh && npx wrangler deploy -c wrangler.preview.jsonc
+  //
+  // Publica solo en *.workers.dev. No declara routes ni custom_domain, así
+  // que no crea ni modifica DNS de geinerporras.com ni de sus subdominios.
+  // No usar `npx wrangler deploy` para esta vista previa: ese comando lee
+  // wrangler.jsonc y sí toca los custom domains.
+  "name": "geinerporras-preview",
+  "compatibility_date": "2026-09-01",
+  "main": "src/index.js",
+  "workers_dev": true,
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+
+  "observability": { "enabled": true }
+}
