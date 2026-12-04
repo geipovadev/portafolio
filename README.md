@@ -36,9 +36,9 @@ assets/         Imágenes .webp que sí se publican
   _originales/    PNG sin comprimir. Ignorados por git y por el build.
 ```
 
-Consultoría: hero, 01 Dolores, 02 Método Abdi, ¿Es para usted?,
+Consultoría: hero, 01 Señales, 02 Método Abdi, ¿Es para usted?,
 03 Por dónde se empieza, preguntas frecuentes, 04 Después del diagnóstico,
-05 Quién le va a atender, 06 Contacto. El hero, los tres dolores, la sección
+05 Quién le va a atender, 06 Contacto. El hero, las tres señales, la sección
 04 (salvo la frase final) y la sección 05 se dejaron como estaban.
 El copy de 02, del filtro, del diagnóstico, de las preguntas y de los
 botones está en `index.html`. Esa parte no lleva precio.
