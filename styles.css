@@ -1082,6 +1082,7 @@ img{display:block;max-width:100%}
   display:grid;grid-template-columns:minmax(210px,.75fr) 2fr;
   gap:1px;background:var(--line);border:1px solid var(--line);
 }
+.caso--relato{grid-template-columns:1fr}
 .caso+.caso{margin-top:clamp(18px,2.5vw,26px)}
 @media (max-width:760px){.caso{grid-template-columns:1fr}}
 .caso-head,.caso-body{background:var(--bg);padding:clamp(24px,3vw,36px) clamp(20px,2.4vw,30px)}
