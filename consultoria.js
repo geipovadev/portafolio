@@ -11,33 +11,6 @@
 (function () {
   const $ = (s) => document.querySelector(s);
 
-  /* Único interruptor del precio del diagnóstico.
-     false quita, en /diagnostico y /terminos, cada nodo [data-precio]
-     (el monto «USD 149», «pago con tarjeta» y la sección de precio)
-     y el offers con price/priceCurrency del JSON-LD.
-     El texto publicado no cambia mientras sea true. */
-  const MOSTRAR_PRECIO = true;
-
-  if (!MOSTRAR_PRECIO) {
-    document.querySelectorAll("[data-precio]").forEach((el) => el.remove());
-    document.querySelectorAll('script[type="application/ld+json"]').forEach((node) => {
-      let data;
-      try { data = JSON.parse(node.textContent); } catch { return; }
-      const strip = (obj) => {
-        if (!obj || typeof obj !== "object") return;
-        if (Array.isArray(obj)) { obj.forEach(strip); return; }
-        if (obj.offers && (obj.offers.price != null || obj.offers.priceCurrency)) delete obj.offers;
-        if (obj.makesOffer && (obj.makesOffer.price != null || obj.makesOffer.priceCurrency)) {
-          delete obj.makesOffer.price;
-          delete obj.makesOffer.priceCurrency;
-        }
-        if (obj["@graph"]) strip(obj["@graph"]);
-      };
-      strip(data);
-      node.textContent = JSON.stringify(data, null, 2);
-    });
-  }
-
   /* ---------- tema ---------- */
 
   const THEME_COLOR = { dark: "#0B0D0C", light: "#F4F4EE" };
