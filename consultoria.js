@@ -131,14 +131,93 @@
     if (document.readyState === "complete") idle();
     else window.addEventListener("load", idle, { once: true });
 
-    /* Este sitio no tiene formularios: la conversión es el clic que se lleva
-       a la persona a WhatsApp o al correo. Se escucha en document para que
-       siga funcionando si mañana se agrega otro CTA. */
+    /* Lead es una solicitud de agenda de verdad: alguien que llenó el
+       formulario del diagnóstico. Un clic suelto en WhatsApp o en el correo
+       es Contact. Antes Lead era el clic en el botón, y eso inflaba la cifra
+       con gente que abría WhatsApp y no escribía nada.
+       El eventID queda listo para deduplicar el día que el pago con OnvoPay
+       reporte la misma conversión desde el servidor (Conversions API). */
+    document.addEventListener("agenda:lead", (e) => {
+      start();
+      window.fbq("track", "Lead", {
+        content_name: "Diagnóstico de IA",
+        value: 25000,
+        currency: "CRC"
+      }, { eventID: e.detail.id });
+    });
+
     document.addEventListener("click", (e) => {
       const a = e.target.closest("a");
-      if (!a) return;
-      if (a.dataset.agenda !== undefined) track("Lead");
-      else if (a.href.startsWith("mailto:") || a.href.includes("wa.me/")) track("Contact");
+      if (!a || !a.href) return;
+      if (a.href.startsWith("mailto:") || a.href.includes("wa.me/")) track("Contact");
+    });
+  })();
+
+  /* ---------- formulario de agenda ---------- */
+
+  /* Cuatro preguntas que arman el mensaje de WhatsApp, para que la primera
+     respuesta ya pueda ser «estos horarios y este enlace de pago» en vez de
+     «¿a qué se dedica?». No hay servidor: nada de lo que se escribe aquí sale
+     del navegador hasta que la persona envía el mensaje en WhatsApp.
+     Sin JavaScript el formulario igual funciona a medias: el GET a wa.me
+     lleva los campos en la URL y WhatsApp los ignora, pero abre el chat. */
+  (function agendaForm() {
+    const form = document.querySelector("[data-agenda-form]");
+    if (!form) return;
+
+    const WA_NUMBER = "50660103635";
+    const errorBox = form.querySelector(".agenda-error");
+    let leadSent = false;
+
+    const val = (name) => (form.elements[name]?.value || "").trim();
+
+    function validate() {
+      let firstBad = null;
+      for (const el of form.querySelectorAll("[required]")) {
+        const bad = !el.value.trim();
+        el.setAttribute("aria-invalid", String(bad));
+        if (bad && !firstBad) firstBad = el;
+      }
+      if (errorBox) errorBox.hidden = !firstBad;
+      if (firstBad) firstBad.focus();
+      return !firstBad;
+    }
+
+    form.addEventListener("input", (e) => {
+      if (e.target.getAttribute("aria-invalid") === "true" && e.target.value.trim()) {
+        e.target.setAttribute("aria-invalid", "false");
+      }
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!validate()) return;
+
+      const lines = [
+        "Hola Geiner, quiero agendar el diagnóstico de IA.",
+        "",
+        `Nombre: ${val("nombre")}`,
+        `Empresa: ${val("empresa")}`,
+        `Rubro: ${val("rubro")}`,
+        `La tarea que más tiempo nos quita: ${val("tarea")}`
+      ];
+      if (val("horario")) lines.push(`Horario que me queda mejor: ${val("horario")}`);
+
+      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+
+      /* Una solicitud por visita: volver a enviar el mismo formulario no es
+         otro prospecto. */
+      if (!leadSent) {
+        leadSent = true;
+        const id = `lead-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+        document.dispatchEvent(new CustomEvent("agenda:lead", { detail: { id } }));
+      }
+
+      /* En el mismo gesto del clic, así el navegador no lo trata como popup.
+         Si igual lo bloquea, se navega en la misma pestaña. */
+      const w = window.open(url, "_blank");
+      if (w) w.opener = null;
+      else window.location.href = url;
     });
   })();
 

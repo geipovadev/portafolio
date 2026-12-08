@@ -25,7 +25,7 @@ dos tienen tema claro/oscuro.
 ```
 index.html      Consultoría: estructura y textos, escritos directo en el HTML
 diagnostico.html La oferta: qué incluye, el método paso a paso y los casos
-consultoria.js  Tema + menú móvil, compartido por las dos páginas de consultoría
+consultoria.js  Tema, menú móvil, píxel de Meta y el formulario de agenda del diagnóstico
 portafolio.html Portafolio: estructura y textos estáticos (data-i18n)
 app.js          Datos + render + idioma + tema + interacciones del portafolio
 styles.css      Tokens de diseño + layout (ink / acid lime), compartido
@@ -41,6 +41,16 @@ Consultoría: hero, 01 Señales, 02 Cómo trabajo, 03 Por dónde se empieza,
 
 Diagnóstico: hero, 01 Qué incluye, 02 El método paso a paso, 03 Dónde ya se
 aplicó, 04 Contacto. **El precio vive solo acá**, no en la home.
+
+**Agenda.** En 01 Qué incluye hay un formulario corto (nombre, empresa, rubro,
+la tarea que más tiempo les quita y horario preferido). No va a ningún
+servidor: arma el mensaje y abre WhatsApp. Es el paso intermedio antes de un
+flujo de agenda con pago por OnvoPay.
+
+**Píxel de Meta.** `Lead` se dispara solo al enviar ese formulario, una vez por
+visita y con `eventID` (para deduplicar contra la Conversions API cuando el
+pago se confirme desde el servidor). Cualquier clic a `wa.me/` o `mailto:` es
+`Contact`.
 
 Portafolio: hero, 01 Capacidades, 02 Proyectos, 03 Sobre mí, 04 Recorrido
 profesional, 05 Certificaciones, 06 Stack, 07 Contacto.

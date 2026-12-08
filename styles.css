@@ -965,6 +965,33 @@ img{display:block;max-width:100%}
 .porque-note{font-size:14px;color:var(--dim)}
 .porque-note a{color:var(--text);border-bottom:1px solid var(--accent-edge);padding-bottom:1px}
 
+/* Formulario de agenda: cuatro preguntas que arman el mensaje de WhatsApp.
+   Mismas hairlines que el resto: borde de 1px con --line, sin cajas rellenas. */
+.agenda-form{margin-top:4px;padding-top:24px;border-top:1px solid var(--line);display:grid;gap:16px;scroll-margin-top:96px}
+.agenda-title{margin:0;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text)}
+.agenda-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:560px){.agenda-row{grid-template-columns:1fr}}
+.agenda-field{display:grid;gap:7px;min-width:0}
+.agenda-label{font-size:13.5px;color:var(--dim-strong)}
+.agenda-opt{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim-faint);margin-left:4px}
+.agenda-field input,.agenda-field select,.agenda-field textarea{
+  width:100%;font:inherit;font-size:15px;color:var(--text);background:var(--surface);
+  border:1px solid var(--line-3);border-radius:2px;padding:10px 12px;transition:border-color .18s;
+}
+.agenda-field textarea{resize:vertical;min-height:84px;line-height:1.5}
+.agenda-field select{appearance:none;-webkit-appearance:none;padding-right:34px;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.agenda-field ::placeholder{color:var(--dim-faint)}
+.agenda-field input:focus,.agenda-field select:focus,.agenda-field textarea:focus{outline:none;border-color:var(--accent-text);box-shadow:0 0 0 3px var(--accent-ring)}
+.agenda-field [aria-invalid="true"]{border-color:#E5484D}
+.agenda-error{margin:0;font-size:13.5px;color:#E5484D}
+.agenda-foot{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.agenda-submit{border:0;cursor:pointer;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:12px 18px}
+.agenda-note{margin:0;flex:1 1 240px;font-size:12.5px;line-height:1.55;color:var(--dim-label)}
+.agenda-note a{text-decoration:underline;text-underline-offset:2px}
+@media (pointer:coarse){.agenda-field input,.agenda-field select,.agenda-field textarea{min-height:44px;font-size:16px}}
+
 /* Casos: misma retícula que .oferta —la cifra en su propia celda, el relato al
    lado— porque hacen lo mismo, poner un número antes que el texto. */
 .caso{
